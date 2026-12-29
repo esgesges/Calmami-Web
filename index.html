@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calmami, un respiro alla volta</title>
+<meta name="description" content="Calmami è un piccolo dispositivo con un'app che ti accompagna nei momenti di panico, ansia e stress, con esercizi di respiro e una mascotte che respira con te.">
+<meta name="theme-color" content="#FFDCE5">
+<meta property="og:title" content="Calmami, un respiro alla volta">
+<meta property="og:description" content="Un piccolo dispositivo con un'app per ritrovare la calma con il respiro.">
+<meta property="og:image" content="https://esgesges.github.io/Calmami-Web/panoramiche/6_mascotte.png">
+<meta property="og:locale" content="it_IT">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="font/coiny_cyrillic.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#inizio">Vai al contenuto</a>
+
+<header class="wrap brand"><a href="#inizio">Calmami</a></header>
+
+<nav class="bar" aria-label="Sezioni">
+  <a href="#inizio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Inizio</a>
+  <a href="#modalita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm1 3v9h8V5zm4 11.5a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5z"/></svg>Dispositivo</a>
+  <a href="#esercizi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11a2.5 2.5 0 1 0-2.4-3.2l1.9.6A.5.5 0 1 1 14 5H3zm0 4v2h15.5a1 1 0 1 1-.9 1.4l-1.8.9A3 3 0 1 0 18.500 11zm0 6v2h8a1 1 0 1 1-.9 1.400l-1.800.9A3 3 0 1 0 11 17z"/></svg>Esercizi</a>
+  <a href="#app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.200h3V19H5zM10.600 5h2.800v14h-2.800zM16.200 13H19v6h-2.800z"/></svg>App</a>
+</nav>
+
+<main>
+<section id="inizio" class="wrap hero">
+  <div>
+    <h1>Ciao, sono Calmami</h1>
+    <p class="lead">Ti aiuto a ritrovare la calma con il respiro. Sono un piccolo dispositivo con un'app per il telefono: ascolto il battito, guido gli esercizi e ti faccio compagnia nei momenti di panico, ansia o stress.</p>
+    <a class="btn" href="#modalita">Scopri come funziono</a>
+  </div>
+  <div class="card breath">
+    <canvas class="mascot" data-breath role="img" aria-label="La mascotte si gonfia e si sgonfia al ritmo di un respiro lento"></canvas>
+    <p class="word" id="word" aria-hidden="true">Respira con me</p>
+    <p class="muted">Quando si gonfia inspira, quando si sgonfia espira.</p>
+  </div>
+</section>
+
+<section id="modalita" class="wrap">
+  <h2>Quattro modalità, un solo pulsante</h2>
+  <p class="sub">Premi per andare avanti, tieni premuto per confermare. All'accensione, dopo tre secondi, l'aiuto per il panico parte da solo: così non devi cercarlo. Se preferisci, puoi disattivarlo.</p>
+  <div class="seg" role="tablist" aria-label="Modalità" hidden>
+    <button role="tab" id="t0" aria-controls="p0">Panico</button>
+    <button role="tab" id="t1" aria-controls="p1">Ansia</button>
+    <button role="tab" id="t2" aria-controls="p2">Stress</button>
+    <button role="tab" id="t3" aria-controls="p3">Battito</button>
+  </div>
+  <div class="panels">
+    <article class="card mode" id="p0">
+      <div><h3>Attacco di panico</h3><p>Scelgo un esercizio di respiro e lo avvio appena sento il battito. Se il battito non arriva, parto comunque.</p><p>Alla fine vedi com'è cambiato il battito dall'inizio dell'esercizio.</p></div>
+      <div class="shots"><img class="screen" src="schermate/13_panico_attesa.png" width="720" height="960" alt="Schermata: appoggia il dito, respira piano"><img class="screen" src="schermate/16_riepilogo.png" width="720" height="960" alt="Schermata: riepilogo con battito di inizio, di fine e variazione"></div>
+    </article>
+    <article class="card mode" id="p1">
+      <div><h3>Attacco d'ansia</h3><p>Scelgo per te tra esercizi di respiro e un esercizio di attenzione ai sensi.</p><p>Segui la mascotte, oppure rispondi con calma a ogni passo.</p></div>
+      <div class="shots"><img class="screen" src="schermate/15_respiro_espira.png" width="720" height="960" alt="Schermata: espira, con il battito in alto"><img class="screen" src="schermate/22_grounding.png" width="720" height="960" alt="Schermata: nomina 5 cose che puoi vedere"></div>
+    </article>
+    <article class="card mode" id="p2">
+      <div><h3>Stress</h3><p>Scegli tu fra dieci esercizi, con i tuoi tempi.</p><p>Cinque sono di respiro, gli altri ti riportano al corpo e al presente.</p></div>
+      <div class="shots"><img class="screen" src="schermate/19_stress_esercizi_1.png" width="720" height="960" alt="Schermata: primi esercizi dell'elenco"><img class="screen" src="schermate/20_stress_esercizi_2.png" width="720" height="960" alt="Schermata: altri esercizi dell'elenco"></div>
+    </article>
+    <article class="card mode" id="p3">
+      <div><h3>Battito</h3><p>Appoggia il dito su uno dei sensori: vedi il battito in diretta e una stima dell'ossigenazione.</p><p>Se hai misurato il tuo battito a riposo, vedi anche quanto ne sei lontano.</p></div>
+      <div class="shots"><img class="screen" src="schermate/26_battito_appoggia_dito.png" width="720" height="960" alt="Schermata: appoggia il dito"><img class="screen" src="schermate/27_battito_misura.png" width="720" height="960" alt="Schermata: 78 battiti al minuto, ossigenazione 97%"></div>
+    </article>
+  </div>
+  <div class="card soft">
+    <h3>Imparo da te</h3>
+    <p>Nelle modalità panico e ansia osservo come cambia il battito. All'inizio provo gli esercizi adatti a ciascun momento, poi ti propongo più spesso quelli dopo i quali scende prima. Non ti faccio domande, e puoi farmi ripartire da zero quando vuoi.</p>
+  </div>
+</section>
+
+<section id="esercizi" class="wrap">
+  <h2>Dieci esercizi</h2>
+  <div class="two">
+    <div class="card">
+      <h3>Per respirare</h3>
+      <ul class="rows">
+        <li style="--c:#2DD4BF"><b>Respiro quadrato</b><span>Inspira, trattieni, espira, trattieni, con lo stesso tempo.</span></li>
+        <li style="--c:#818CF8"><b>Respiro 4-7-8</b><span>Trattieni a lungo ed espira ancora più lentamente.</span></li>
+        <li style="--c:#38BDF8"><b>Sospiro fisiologico</b><span>Due inspirazioni ravvicinate e una lunga espirazione.</span></li>
+        <li style="--c:#4ADE80"><b>Respiro risonante</b><span>Un ritmo lento e regolare.</span></li>
+        <li style="--c:#C084FC"><b>Espirazione lunga</b><span>L'aria esce più lentamente di come è entrata.</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Per tornare al presente</h3>
+      <ul class="rows">
+        <li style="--c:#FBBF24"><b>Grounding 5-4-3-2-1</b><span>Ti orienti usando i cinque sensi.</span></li>
+        <li style="--c:#FB7185"><b>Relax muscolare</b><span>Contrai e rilasci una parte del corpo alla volta.</span></li>
+        <li style="--c:#FB923C"><b>Scansione corporea</b><span>Porti l'attenzione dai piedi al viso.</span></li>
+        <li style="--c:#22D3EE"><b>Conta i respiri</b><span>Premi a ogni espirazione e conti fino a dieci.</span></li>
+        <li style="--c:#34D399"><b>Luogo sicuro</b><span>Immagini un posto in cui ti senti protetto.</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="strip" tabindex="0" role="group" aria-label="Schermate degli esercizi, scorri di lato">
+    <img class="screen" src="schermate/14_respiro_inspira.png" width="720" height="960" loading="lazy" alt="Respiro risonante: inspira">
+    <img class="screen" src="schermate/21_respiro_quadrato.png" width="720" height="960" loading="lazy" alt="Respiro quadrato: trattieni">
+    <img class="screen" src="schermate/23_scansione_corporea.png" width="720" height="960" loading="lazy" alt="Scansione corporea: senti i piedi">
+    <img class="screen" src="schermate/24_conta_i_respiri.png" width="720" height="960" loading="lazy" alt="Conta i respiri: 4 su 10">
+    <img class="screen" src="schermate/25_luogo_sicuro.png" width="720" height="960" loading="lazy" alt="Luogo sicuro: immagina un posto dove ti senti al sicuro">
+  </div>
+</section>
+
+<section id="mascotte" class="wrap two center">
+  <div>
+    <h2>Chi ti fa compagnia?</h2>
+    <p class="sub">Scegli la mascotte: respira con te sul dispositivo e la ritrovi nell'app. Prova, cambia anche in questa pagina.</p>
+  </div>
+  <div class="card picker">
+    <button class="arrow" id="prev" aria-label="Mascotte precedente">‹</button>
+    <canvas class="mascot" data-calm aria-hidden="true"></canvas>
+    <button class="arrow" id="next" aria-label="Mascotte successiva">›</button>
+    <p id="hi" aria-live="polite">Ciao, sono Nuvoletta!</p>
+    <p class="muted" id="phrase">Anche le nuvole passano</p>
+  </div>
+</section>
+
+<section id="aiuto" class="wrap">
+  <div class="card soft mode">
+    <div>
+      <h2>Quattro pressioni per chiedere aiuto</h2>
+      <p>Durante l'esercizio per il panico, premi il pulsante quattro volte di seguito.</p>
+      <h3>Con il telefono collegato</h3>
+      <p>L'app manda un SMS alla persona che hai scelto, con la tua posizione se lo desideri, e la chiama.</p>
+      <h3>Senza telefono</h3>
+      <p>Lo schermo mostra un messaggio per chi ti è vicino: cosa sta succedendo, come starti accanto e quando chiamare il 112.</p>
+    </div>
+    <div class="shots"><img class="screen" src="schermate/17_emergenza_inviata.png" width="720" height="960" loading="lazy" alt="Schermata: emergenza inviata"><img class="screen" src="schermate/18_richiesta_aiuto.png" width="720" height="960" loading="lazy" alt="Schermata: Ho bisogno di aiuto. È un attacco di panico. Resta con me, parlami piano, respira con me."></div>
+  </div>
+</section>
+
+<section id="app" class="wrap appsec">
+  <div>
+    <h2>L'app sul tuo telefono</h2>
+    <p class="sub">Per Android, si collega al dispositivo via Bluetooth. Il dispositivo funziona anche da solo: l'app aggiunge qualcosa in più.</p>
+    <ul class="rows plain">
+      <li><b>Home</b><span>Il cuore pulsa al ritmo del tuo battito e la mascotte ti dice cosa sta succedendo.</span></li>
+      <li><b>Dati</b><span>Rivedi oggi, gli ultimi 7 o 30 giorni e crea un report in PDF, da condividere solo con chi vuoi tu.</span></li>
+      <li><b>Impostazioni</b><span>Scegli la mascotte, regola schermo e suoni, imposta il contatto di emergenza. Con la modalità prova lo verifichi senza inviare nulla.</span></li>
+      <li><b>Privacy</b><span>Misure e sessioni restano sul dispositivo e sul telefono, senza creare un account. Puoi cancellarle quando vuoi.</span></li>
+    </ul>
+  </div>
+  <figure>
+    <div class="phone" role="img" aria-label="Esempio della Home dell'app: dispositivo collegato, battito 72, 2 sessioni oggi">
+      <div class="phead"><span class="ptitle">Ciao!</span><span class="chip">● Collegato</span></div>
+      <div class="card heart">
+        <svg viewBox="0 0 200 185" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#F1E9EB"/><stop offset="1" stop-color="#D9CFD2"/></linearGradient></defs><path fill="url(#g)" d="M100 32C82 4 46 2 25 23 3 45 5 80 24 102l62 68c8 9 20 9 28 0l62-68c19-22 21-57-1-79-21-21-57-19-75 9z"/></svg>
+        <div class="bpm"><b>72</b><span>BPM</span></div>
+      </div>
+      <div class="says"><canvas class="mascot" data-calm></canvas><p>Sento il tuo battito</p></div>
+      <p class="ptitle small">Oggi</p>
+      <div class="tiles"><div><b>2</b><span>sessioni</span></div><div class="rose"><b>74</b><span>BPM medio</span></div></div>
+    </div>
+    <figcaption class="muted">Esempio della Home, ricreata per questa pagina</figcaption>
+  </figure>
+</section>
+
+<section class="wrap">
+  <div class="card mode">
+    <div>
+      <h2>I tuoi progressi</h2>
+      <p>Il dispositivo conserva le ultime trenta sessioni, anche senza telefono: i minuti dedicati a te, quanto cala in media il battito e l'esercizio che ti aiuta di più.</p>
+    </div>
+    <div class="shots"><img class="screen" src="schermate/28_progressi_riepilogo.png" width="720" height="960" loading="lazy" alt="Schermata: sessioni, minuti, battito a riposo e calo medio"><img class="screen" src="schermate/29_progressi_sessioni.png" width="720" height="960" loading="lazy" alt="Schermata: elenco delle ultime sessioni"></div>
+  </div>
+</section>
+
+<section class="wrap know">
+  <h2>Da sapere</h2>
+  <p><strong>Calmami non è un dispositivo medico.</strong> Accompagna, ma non fa diagnosi e non sostituisce un medico o un terapeuta. Battito e ossigenazione sono indicativi.</p>
+  <p><strong>In caso di dolore al petto, svenimento o malessere serio, chiama il <a href="tel:112">112</a>.</strong></p>
+  <p>Se un esercizio ti dà fastidio o ti gira la testa, fermati e respira normalmente.</p>
+  <p>Per SMS, chiamata e posizione servono un contatto impostato, i permessi del telefono e la rete. Il telefono deve essere acceso e vicino al dispositivo.</p>
+</section>
+</main>
+
+<footer class="wrap muted">
+  <p>Le schermate mostrano l'interfaccia del dispositivo, versione 4.5. I valori sono esempi. <a href="https://github.com/esgesges/Calmami-Web/tree/main/schermate">Tutte le schermate</a></p>
+</footer>
+<script src="mascotte.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>

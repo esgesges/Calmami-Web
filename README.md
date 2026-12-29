@@ -122,3 +122,7 @@ Le misure e le sessioni sono salvate sul dispositivo e sul telefono, senza bisog
 *Le schermate mostrano l'interfaccia del dispositivo, versione 4.5, in modalità chiara. I valori visualizzati sono esempi.*
 
 Tutte le schermate singole sono nella cartella [schermate](schermate).
+
+**Sito:** https://esgesges.github.io/Calmami-Web/
+
+Il carattere dei titoli è Coiny Cyrillic, con licenza [SIL Open Font](font/OFL.txt).
