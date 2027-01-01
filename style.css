@@ -102,6 +102,21 @@ figcaption { margin-top: 12px; }
 .tiles .rose b { color: var(--rose); }
 .tiles span { color: var(--muted); font-size: 13px; }
 
+/* Lista d'attesa: campo e pulsante come nelle schede dell'app */
+[hidden] { display: none !important; }
+.azioni { display: flex; flex-wrap: wrap; gap: 10px; }
+.azioni [data-coda]:not([hidden]) + .btn { background: var(--card); color: var(--rose); }
+.azioni [data-coda]:not([hidden]) + .btn:hover { background: #FFF6F8; }
+#form-coda > label { display: block; color: var(--muted); font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+#form-coda > input { width: 100%; min-height: 52px; padding: 12px 14px; border: 1px solid #A58E95; border-radius: 14px; background: #FFF6F8; color: var(--ink); font: inherit; }
+#form-coda > input[aria-invalid] { border: 2px solid var(--rose); }
+#form-coda .btn { width: 100%; justify-content: center; border: 0; font: inherit; font-weight: 500; cursor: pointer; margin: 12px 0; }
+#form-coda .btn:disabled { opacity: .6; cursor: default; }
+.esito { color: var(--rose); font-size: 15px; margin: 8px 0 0; }
+.esito:empty { margin: 0; }
+.trappola { position: absolute; left: -9999px; }
+#fatto:focus { outline: none; }
+
 .know p { max-width: 70ch; }
 footer { padding-block: 24px 48px; }
 

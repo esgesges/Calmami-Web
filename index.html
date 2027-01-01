@@ -31,7 +31,7 @@
   <div>
     <h1>Ciao, sono Calmami</h1>
     <p class="lead">Ti aiuto a ritrovare la calma con il respiro. Sono un piccolo dispositivo con un'app per il telefono: ascolto il battito, guido gli esercizi e ti faccio compagnia nei momenti di panico, ansia o stress.</p>
-    <a class="btn" href="#modalita">Scopri come funziono</a>
+    <div class="azioni"><a class="btn" href="#coda" data-coda hidden>Mettiti in coda</a> <a class="btn" href="#modalita">Scopri come funziono</a></div>
   </div>
   <div class="card breath">
     <canvas class="mascot" data-breath role="img" aria-label="La mascotte si gonfia e si sgonfia al ritmo di un respiro lento"></canvas>
@@ -170,6 +170,26 @@
   </div>
 </section>
 
+<section id="coda" class="wrap" data-coda hidden>
+  <div class="card mode">
+    <div>
+      <h2>Mettiti in coda</h2>
+      <p>Lascia la tua email: ti scrivo quando Calmami è disponibile.</p>
+    </div>
+    <div>
+      <form id="form-coda" method="post" novalidate>
+        <label for="email">La tua email</label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="esito nota">
+        <div class="trappola" aria-hidden="true"><label>Sito <input name="sito" tabindex="-1" autocomplete="off"></label></div>
+        <p id="esito" class="esito" role="alert"></p>
+        <button class="btn" id="invia" type="submit">Mettiti in coda</button>
+        <p id="nota" class="muted">Salvo solo email e data, in un Foglio Google privato, e li uso solo per avvisarti. Per farti cancellare scrivi a <a id="contatto"></a>.</p>
+      </form>
+      <div id="fatto" tabindex="-1" hidden><h3>Sei in coda!</h3><p>Ti scrivo appena ci sono novità. Intanto, un respiro alla volta.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="wrap know">
   <h2>Da sapere</h2>
   <p><strong>Calmami non è un dispositivo medico.</strong> Accompagna, ma non fa diagnosi e non sostituisce un medico o un terapeuta. Battito e ossigenazione sono indicativi.</p>
@@ -184,5 +204,6 @@
 </footer>
 <script src="mascotte.js"></script>
 <script src="pagina.js"></script>
+<script src="coda.js"></script>
 </body>
 </html>
