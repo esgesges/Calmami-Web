@@ -1,6 +1,6 @@
 // Lista d'attesa. Finche' mancano questi due valori il form resta nascosto.
-const INDIRIZZO = 'https://script.google.com/macros/s/AKfycbzz5Uog-5kC0NuWybpsLtiWjHY3uWPu41wJ7rDB8-ylNu48lpJeQmv1LajYAVpKrWX3cQ/exec';                             // indirizzo /exec dell'app web (lista-attesa/ISTRUZIONI.md)
-const CONTATTO = 'calmamiattesa@gmail.com';                              // email pubblica per chiedere la cancellazione
+const INDIRIZZO = 'https://coda-calmami.astrakoon.it/iscrizione';   // Worker Cloudflare (lista-attesa/worker)
+const CONTATTO = 'calmamiattesa@gmail.com';   // email pubblica per chiedere la cancellazione
 
 (() => {
   if (!INDIRIZZO || !CONTATTO) return;

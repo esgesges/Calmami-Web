@@ -1,0 +1,11 @@
+{
+  "name": "calmami-coda",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "coda-calmami.astrakoon.it", "custom_domain": true }],
+  "preview_urls": false,
+  "rules": [{ "type": "Text", "globs": ["**/*.html"] }],
+  "d1_databases": [{ "binding": "DB", "database_name": "calmami-coda", "database_id": "4fa24386-5190-4a6b-8602-e96a317eef29", "migrations_dir": "migrations" }],
+  "ratelimits": [{ "name": "LIMITE", "namespace_id": "4101", "simple": { "limit": 8, "period": 60 } }]
+}

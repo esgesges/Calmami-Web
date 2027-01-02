@@ -1,13 +1,9 @@
-# Lista d'attesa: collegare il Foglio Google
+# Lista d'attesa
 
-1. Apri https://sheets.new e chiama il foglio "Calmami". Lascialo privato.
-2. Menu **Estensioni > Apps Script**. Cancella il codice presente e incolla tutto `Codice.gs`. Salva.
-3. In alto scegli la funzione `prepara` e premi **Esegui**. Google chiede il permesso: riguarda solo questo foglio. Se dice che l'app non è verificata, è normale per uno script personale: **Avanzate**, poi apri il progetto.
-4. **Esegui il deployment > Nuovo deployment**, tipo **App web**. "Esegui come": **Me**. "Chi ha accesso": **Chiunque**.
-5. Copia l'indirizzo che finisce con `/exec` in `coda.js`, alla riga `INDIRIZZO`, e scrivi in `CONTATTO` l'email per chi vuole farsi cancellare.
+Il form del sito invia l'email a un Worker Cloudflare, che la salva in un database D1 con sede nell'Unione Europea.
 
-"Chiunque" permette solo di inviare il form: il foglio resta visibile soltanto a te.
-
-Se modifichi lo script: **Gestisci deployment > Modifica > Nuova versione**, così l'indirizzo non cambia.
-
-Per cancellare una persona, elimina la sua riga dal foglio.
+- **Vedere la lista:** https://coda-calmami.astrakoon.it (serve la chiave di accesso). Da lì si può anche scaricare il CSV o eliminare una persona.
+- **Codice:** `worker/src/index.js`. Le iscrizioni con il campo invisibile compilato vengono salvate e segnate "forse un bot".
+- **Provare in locale:** in `worker/`, `npm ci --ignore-scripts`, crea `.dev.vars` con `CHIAVE=prova`, poi `npx wrangler d1 migrations apply calmami-coda --local` e `npm run dev`.
+- **Pubblicare:** in `worker/`, `npm run deploy`.
+- **Cambiare la chiave:** in `worker/`, `npx wrangler secret put CHIAVE`.

@@ -1,0 +1,6 @@
+CREATE TABLE iscritti (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  email TEXT NOT NULL UNIQUE,
+  data TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
+  sospetto INTEGER NOT NULL DEFAULT 0
+);

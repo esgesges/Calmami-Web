@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lista d'attesa di Calmami</title>
+<style>
+body{margin:0;min-height:100vh;font:16px/1.5 system-ui,sans-serif;color:#3A1F27;background:linear-gradient(#FFDCE5,#FFF3F5 40%,#FFF9FA)}
+main{max-width:760px;margin:auto;padding:32px 16px}h1{margin:0 0 20px;font-size:28px}
+.card{background:#fff;border:1px solid #F5DCE3;border-radius:24px;padding:20px}
+label{display:block;font-weight:600;margin-bottom:6px}input{box-sizing:border-box;width:100%;font:inherit;padding:12px;border:1px solid #7A6068;border-radius:14px;margin-bottom:12px}
+button{font:inherit;font-weight:600;border:0;border-radius:18px;padding:10px 18px;background:#C92A5E;color:#fff;cursor:pointer}button.s{background:#FFE3EA;color:#8E1B41}
+:focus-visible{outline:3px solid #3A1F27;outline-offset:2px}
+.riga{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.riga strong{flex:1;min-width:140px}
+.t{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-top:1px solid #F5DCE3}td:nth-child(2){overflow-wrap:anywhere}
+small{color:#7A6068}#msg{min-height:1.5em;color:#A11B47;margin:10px 0 0}[hidden]{display:none!important}
+</style></head><body><main><h1>Lista d'attesa</h1><div class="card">
+<form id="f"><label for="k">Chiave di accesso</label><input id="k" type="password" autocomplete="current-password" required><button>Apri la lista</button></form>
+<div id="l" hidden><div class="riga"><strong id="n"></strong><button class="s" id="agg">Aggiorna</button><button class="s" id="csv">Scarica CSV</button><button class="s" id="esci">Esci</button></div>
+<div class="t"><table><thead><tr><th>Data</th><th>Email</th><th></th></tr></thead><tbody id="b"></tbody></table></div></div>
+<p id="msg" role="alert"></p></div></main>
+<script>
+const $=(i)=>document.getElementById(i);let chiave=sessionStorage.getItem('chiave')||'';
+const api=(u,o={})=>fetch(u,{...o,headers:{Authorization:'Bearer '+chiave}});
+function esci(t=''){chiave='';sessionStorage.removeItem('chiave');$('l').hidden=true;$('f').hidden=false;$('b').textContent='';$('msg').textContent=t;$('k').focus()}
+async function carica(){
+  $('msg').textContent='';
+  try{
+    const r=await api('/iscritti');
+    if(r.status===401)return esci('Chiave non corretta.');if(r.status===429)return esci('Troppi tentativi. Riprova tra un minuto.');if(!r.ok)throw 0;
+    const {iscritti}=await r.json();sessionStorage.setItem('chiave',chiave);$('f').hidden=true;$('l').hidden=false;
+    $('n').textContent=iscritti.length===1?'1 persona in coda':iscritti.length+' persone in coda';
+    $('b').replaceChildren(...iscritti.map((x)=>{
+      const tr=document.createElement('tr'),c=()=>tr.appendChild(document.createElement('td'));
+      c().textContent=new Date(x.data).toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short'});
+      const e=c();e.textContent=x.email;if(x.sospetto){const s=document.createElement('small');s.textContent=' forse un bot';e.append(s)}
+      const d=document.createElement('button');d.className='s';d.textContent='Elimina';d.setAttribute('aria-label','Elimina '+x.email);
+      d.onclick=async()=>{if(!confirm('Eliminare '+x.email+' dalla lista?'))return;const q=await api('/iscritti/'+x.id,{method:'DELETE'});await carica();if(!q.ok)$('msg').textContent='Non sono riuscito a eliminarla.'};
+      c().append(d);return tr}));
+  }catch{$('msg').textContent='Non sono riuscito a leggere la lista. Riprova.'}
+}
+$('f').onsubmit=(e)=>{e.preventDefault();chiave=$('k').value.trim();$('k').value='';carica()};
+$('agg').onclick=carica;$('esci').onclick=()=>esci();
+$('csv').onclick=async()=>{const r=await api('/iscritti?formato=csv');if(!r.ok)return carica();const a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());a.download='calmami-lista.csv';a.click()};
+if(chiave)carica();
+</script></body></html>
