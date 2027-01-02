@@ -140,3 +140,10 @@ footer { padding-block: 24px 48px; }
   html { scroll-behavior: auto; }
   .heart svg { animation: none; }
 }
+
+/* Pagina privacy */
+.testo main { max-width: 780px; padding-block: 24px 56px; }
+.testo h1 { margin-bottom: 14px; }
+.testo h2 { font-size: 24px; margin: 30px 0 8px; }
+.testo .card h2:first-child { margin-top: 0; }
+.testo .agg { margin-top: 20px; }
